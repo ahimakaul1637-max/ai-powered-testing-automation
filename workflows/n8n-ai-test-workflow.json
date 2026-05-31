@@ -1,0 +1,65 @@
+{
+  "name": "AI E-Commerce Smoke Test",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "scheduler",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:4000/execute-test",
+        "sendBody": true,
+        "jsonBody": {
+          "targetSite": "https://www.saucedemo.com",
+          "browser": "chromium",
+          "viewport": "mobile",
+          "objective": "Test checkout functionality"
+        }
+      },
+      "id": "execute-test",
+      "name": "Execute Autonomous Test",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:4000/send-alert",
+        "sendBody": true,
+        "jsonBody": {
+          "channel": "slack",
+          "message": "AI test workflow completed",
+          "payload": "={{$json}}"
+        }
+      },
+      "id": "send-alert",
+      "name": "Send Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [[{"node": "Execute Autonomous Test", "type": "main", "index": 0}]]
+    },
+    "Execute Autonomous Test": {
+      "main": [[{"node": "Send Alert", "type": "main", "index": 0}]]
+    }
+  }
+}

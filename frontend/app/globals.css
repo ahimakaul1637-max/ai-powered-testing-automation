@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 20% 98%;
+  --foreground: 222 47% 11%;
+  --border: 214 32% 90%;
+  --muted: 215 16% 47%;
+  --card: 0 0% 100%;
+  --primary: 189 94% 33%;
+  --accent: 12 76% 61%;
+}
+
+.dark {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 96%;
+  --border: 217 33% 20%;
+  --muted: 215 20% 66%;
+  --card: 222 41% 10%;
+  --primary: 187 82% 42%;
+  --accent: 22 88% 62%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-border bg-card shadow-soft;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none transition focus:border-primary;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-card hover:bg-background;
+  }
+}
